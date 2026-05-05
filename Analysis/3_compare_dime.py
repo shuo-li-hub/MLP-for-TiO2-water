@@ -5,7 +5,7 @@ models = {
     "dim=9": "dimen_9/learning-curve.out",
     "dim=18": "dimen_18/learning-curve.out",
     "dim=42": "dimen_42/learning-curve.out",
-    "dim=54": "model4/learning-curve.out",
+    "dim=54": "model3/learning-curve.out",
 }
 
 plt.figure(figsize=(6,5))
