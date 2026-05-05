@@ -34,7 +34,7 @@ for ax, pair in zip(axes, pairs):
 axes[0].set_ylabel("g(r)")
 axes[0].legend()
 
-plt.suptitle("RDF Comparison between AIMD and NNP MD")
+plt.suptitle("RDF")
 plt.tight_layout()
 plt.savefig("rdf_aimd_nnp_comparison.png", dpi=300)
 plt.show()
