@@ -1,0 +1,32 @@
+units           metal
+atom_style      atomic
+boundary        p p p
+
+read_data       data.lammps
+pair_style      hdnnp 12.0 dir ./nnp showew no showewsum 10 maxew 1000 resetew yes
+pair_coeff      * * O Ti H
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+group bottomO id 1:32
+group bottomTi id 129:144
+group bottom union bottomO bottomTi
+group mobile subtract all bottom
+
+velocity        bottom set 0.0 0.0 0.0
+velocity        mobile create 300.0 12345 mom yes rot yes dist gaussian
+
+fix             freeze bottom setforce 0.0 0.0 0.0
+fix             1 all nvt temp 100.0 100.0 0.1
+
+timestep        0.001
+
+compute         Tmobile mobile temp
+thermo_modify   temp Tmobile
+
+thermo          10
+thermo_style    custom step temp pe ke etotal press
+
+dump            1 all custom 1000 traj_test.lammpstrj id type x y z fx fy fz
+
+run             5000000
